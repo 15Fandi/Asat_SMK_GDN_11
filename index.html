@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asesmen Sumatif Akhir Semester</title>
+
+  <style>
+    :root {
+      --primary: #174ea6;
+      --secondary: #0f9d8a;
+      --accent: #ffc107;
+      --dark: #102a43;
+      --light: #f4f8fc;
+      --white: #ffffff;
+      --shadow: 0 12px 30px rgba(16, 42, 67, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--dark);
+      background: var(--light);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    /* Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(115deg, rgba(23, 78, 166, 0.97), rgba(15, 157, 138, 0.9)),
+        radial-gradient(circle at top right, #65d6ca, transparent 35%);
+      color: var(--white);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.2;
+      background: var(--accent);
+    }
+
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      right: -60px;
+      top: -90px;
+    }
+
+    .hero::after {
+      width: 180px;
+      height: 180px;
+      left: -70px;
+      bottom: -80px;
+      background: #8be9de;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 65px 0;
+      text-align: center;
+    }
+
+    .school-name {
+      margin-bottom: 12px;
+      color: #d9fff9;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 1000px;
+      margin: auto;
+      font-size: clamp(2rem, 5vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .academic-year {
+      margin-top: 20px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff8d1;
+    }
+
+    .hero-description {
+      max-width: 680px;
+      margin: 20px auto 0;
+      color: #edfdfb;
+      font-size: 1rem;
+    }
+
+    /* Main */
+    main {
+      padding: 45px 0 65px;
+    }
+
+    .section-heading {
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      color: var(--primary);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+    }
+
+    .section-heading p {
+      margin-top: 6px;
+      color: #607d8b;
+    }
+
+    .search-box {
+      width: 100%;
+      margin-bottom: 25px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 2px solid #d8e3ef;
+      border-radius: 14px;
+      padding: 15px 18px;
+      outline: none;
+      font-size: 1rem;
+      transition: 0.25s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 4px rgba(15, 157, 138, 0.12);
+    }
+
+    .schedule {
+      display: grid;
+      gap: 25px;
+    }
+
+    .date-group {
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .date-title {
+      padding: 18px 22px;
+      background: linear-gradient(90deg, var(--primary), #2865be);
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .exam-list {
+      display: grid;
+    }
+
+    .exam-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      padding: 18px 22px;
+      border-bottom: 1px solid #e8eef5;
+      transition: 0.25s;
+    }
+
+    .exam-row:last-child {
+      border-bottom: none;
+    }
+
+    .exam-row:hover {
+      background: #f5fbfb;
+    }
+
+    .subject {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .subject::before {
+      content: "▸";
+      display: inline-block;
+      margin-right: 10px;
+      color: var(--secondary);
+    }
+
+    .open-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 125px;
+      border-radius: 10px;
+      padding: 10px 16px;
+      background: var(--secondary);
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.25s;
+    }
+
+    .open-button:hover {
+      background: #087c70;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 15px rgba(15, 157, 138, 0.25);
+    }
+
+    .empty-message {
+      display: none;
+      padding: 25px;
+      border-radius: 14px;
+      background: var(--white);
+      color: #607d8b;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    /* Footer */
+    footer {
+      padding: 25px 0;
+      background: var(--dark);
+      color: #d9e7f3;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 650px) {
+      .hero {
+        min-height: 330px;
+      }
+
+      .hero-content {
+        padding: 55px 0;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .school-name {
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+      }
+
+      .exam-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .open-button {
+        width: 100%;
+      }
+
+      .date-title,
+      .exam-row {
+        padding-left: 17px;
+        padding-right: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="container hero-content">
+      <div class="school-name">SMK GUNA DHARMA NUSANTARA</div>
+
+      <h1>ASESMEN SUMATIF AKHIR SEMESTER</h1>
+
+      <div class="academic-year">
+        TAHUN PELAJARAN 2026/2027
+      </div>
+
+      <p class="hero-description">
+        Silakan pilih mata ujian sesuai jadwal dan buka soal melalui tombol yang tersedia.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="section-heading">
+        <h2>Jadwal Mata Ujian Kelas XI</h2>
+        <p>Pilih mata ujian untuk mengakses link soal</p>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Cari mata ujian..."
+          aria-label="Cari mata ujian"
+        />
+      </div>
+
+      <section class="schedule" id="schedule">
+        <div class="date-group">
+          <div class="date-title">Jum'at, 04 Desember 2026</div>
+
+          <div class="exam-list">
+            <div class="exam-row" data-subject="Pendidikan Agama Islam dan Budi Pekerti">
+              <div class="subject">Pendidikan Agama Islam dan Budi Pekerti</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/JjfWAREch9zaZbBm6"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+
+            <div class="exam-row" data-subject="Pendidikan Pancasila">
+              <div class="subject">Pendidikan Pancasila</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/XQA71yF36WDw2cHS6"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+
+            <div class="exam-row" data-subject="Bahasa Indonesia">
+              <div class="subject">Bahasa Indonesia</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/TjkFbwFuKT4nNMAF8"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="date-group">
+          <div class="date-title">Sabtu, 05 Desember 2026</div>
+
+          <div class="exam-list">
+            <div class="exam-row" data-subject="Bahasa Inggris">
+              <div class="subject">Bahasa Inggris</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/KREarQ4ZaQL5ZPkn6"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+
+            <div class="exam-row" data-subject="Kreativitas Inovasi dan Kewirausahaan">
+              <div class="subject">Kreativitas, Inovasi dan Kewirausahaan</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/a8YhifZ4z8BV2YtX9"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+
+            <div class="exam-row" data-subject="MPP Teknik Sepeda Motor">
+              <div class="subject">MPP Teknik Sepeda Motor</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/9XjbdFJToYdMmKme7"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+
+            <div class="exam-row" data-subject="MPP Desain Komunikasi Visual">
+              <div class="subject">MPP Desain Komunikasi Visual</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/HcpxaaANUjtVu2RB9"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+
+            <div class="exam-row" data-subject="MPP Asisten Keperawatan">
+              <div class="subject">MPP Asisten Keperawatan</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/CoZjPcBbtArPPQ1x7"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="date-group">
+          <div class="date-title">Senin, 07 Desember 2026</div>
+
+          <div class="exam-list">
+            <div class="exam-row" data-subject="Matematika">
+              <div class="subject">Matematika</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/vj5TSdCjftwmzr6C8"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+
+            <div class="exam-row" data-subject="Sejarah">
+              <div class="subject">Sejarah</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/Na8CZjM6JZZgbJkN8"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="date-group">
+          <div class="date-title">Selasa, 08 Desember 2026</div>
+
+          <div class="exam-list">
+            <div class="exam-row" data-subject="Produktif TEIN">
+              <div class="subject">Produktif TEIN</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/bhPr8yFv2rTmWf528"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+
+            <div class="exam-row" data-subject="Produktif TKJ">
+              <div class="subject">Produktif TKJ</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/pRFrdKRayNrgxNae7"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+
+            <div class="exam-row" data-subject="Produktif FARMASI">
+              <div class="subject">Produktif FARMASI</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/mppi4kCmRc4RQTSQ9"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+
+            <div class="exam-row" data-subject="Bahasa Sunda">
+              <div class="subject">Bahasa Sunda</div>
+              <a
+                class="open-button"
+                href="https://forms.gle/WZrH9aJMSUbNPDW79"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Soal
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="empty-message" id="emptyMessage">
+        Mata ujian tidak ditemukan.
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 SMK GUNA DHARMA NUSANTARA
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const dateGroups = document.querySelectorAll(".date-group");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    searchInput.addEventListener("input", function () {
+      const keyword = this.value.toLowerCase().trim();
+      let totalVisible = 0;
+
+      dateGroups.forEach((group) => {
+        const rows = group.querySelectorAll(".exam-row");
+        let visibleInGroup = 0;
+
+        rows.forEach((row) => {
+          const subject = row.dataset.subject.toLowerCase();
+          const isMatch = subject.includes(keyword);
+
+          row.style.display = isMatch ? "grid" : "none";
+
+          if (isMatch) {
+            visibleInGroup++;
+            totalVisible++;
+          }
+        });
+
+        group.style.display = visibleInGroup > 0 ? "block" : "none";
+      });
+
+      emptyMessage.style.display = totalVisible === 0 ? "block" : "none";
+    });
+  </script>
+</body>
+</html>
+
